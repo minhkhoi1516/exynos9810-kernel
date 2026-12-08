@@ -1,0 +1,25 @@
+name: Build Kernel S9 Starlte
+
+on:
+  workflow_dispatch: # Cho phép bấm nút chạy thủ công bất cứ lúc nào
+
+jobs:
+  build-kernel:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Build Exynos9810 Kernel
+        uses: dabao1955/kernel_build_action@main
+        with:
+          # Link mã nguồn kernel Exynos 9810 (hỗ trợ S9 starlte)
+          kernel-url: https://github.com/duhansysl/exynos9810-kernel
+          kernel-branch: duhan-(4.9.337)
+          # Tên file cấu hình dành riêng cho S9 (SM-G960F)
+          config: exynos9810-starlte_defconfig
+          arch: arm64
+          # Trình biên dịch Clang & GCC tương thích kernel 4.9 của Samsung
+          aosp-gcc: true
+          aosp-clang: true
+          aosp-clang-version: r416183b
+          android-version: 12
+          # Tự động đóng gói thành file ZIP flash qua TWRP (AnyKernel3)
+          anykernel3: true
