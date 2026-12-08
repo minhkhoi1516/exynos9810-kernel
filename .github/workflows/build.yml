@@ -11,7 +11,7 @@ jobs:
         uses: dabao1955/kernel_build_action@main
         with:
           # Link mã nguồn kernel Exynos 9810 (hỗ trợ S9 starlte)
-          kernel-url: https://github.com/duhansysl/exynos9810-kernel
+          kernel-url: https://github.com/minhkhoi1516/exynos9810-kernel
           kernel-branch: duhan-(4.9.337)
           # Tên file cấu hình dành riêng cho S9 (SM-G960F)
           config: exynos9810-starlte_defconfig
